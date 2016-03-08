@@ -1,0 +1,45 @@
+Welcome to the dddvb-linux-kernel wiki!
+
+==Introduction==
+
+===About===
+
+===Background===
+
+==Integration into mainline - "Done"'s and "TODO"'s==
+
+===Modules and components not requiring API changes===
+
+====cxd2843: Sony CXD2837ER/CXD2838ER/CXD2843ER DVB-C/C2/T/T2 and ISDB-T demodulator family frontend module====
+
+====stv0367dd: ST STV0367 DVB-C/T demodulator frontend module====
+
+====tda18212dd: NXP TDA18212 silicon tuner frontend module====
+
+====stv0910: ST STV0910 DVB-S/S2 demodulator frontend module====
+
+====stv6111: ST STV6111 DVB-S/S2 tuner frontend module====
+
+====ddbridge: Digital Devices PCIe Bridge - update to version 0.9.22====
+
+===Modules and components requiring API additions===
+
+====SYS_DVBC2: DVB-C2 delivery system (parameters and API)====
+
+====DVB_DEVICE_CI: Dedicated CI device dname====
+
+====DTV_INPUT: DTV_INPUT dtv command and set_input() method====
+
+====mxl5xx: MaxLinear MX58x family of DVB-S/S2 demodulator and tuners module====
+
+====DVB-C modulator device support====
+
+====DVB netstream device and OctoNet support====
+
+====dvb-ca-en50221: read_data/write_data methods, cxd2099 updates====
+
+===Possible replacements===
+
+====stv0367====
+
+====tda18212====
