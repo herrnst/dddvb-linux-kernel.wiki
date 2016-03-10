@@ -36,11 +36,11 @@ Build modules:
 
  # make -j9
 
-Finally, install:
+Finally, install (requires root permissions):
 
  # make install
 
-You should then be able to load the updated Digital Devices driver (and others, of course) using
+You should then be able to load the updated Digital Devices driver (and others, of course - root required) using
 
  # modprobe ddbridge
 
