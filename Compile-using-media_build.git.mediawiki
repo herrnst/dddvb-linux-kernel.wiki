@@ -2,7 +2,7 @@
 
 If you like to testrun the integrated ddbridge kernel module code and don't want to do full kernel compiles or just feel uncomfortable fiddling directly with the running kernel image or it's configuration, you can use [https://www.linuxtv.org/wiki/index.php/How_to_Obtain,_Build_and_Install_V4L-DVB_Device_Drivers media_build.git] from the LinuxTV project to build and install the modified ddbridge modules by following the "More manually intensive approach".
 
-This short howto won't cover the required steps to prepare your system for kernel module compilation (on Ubuntu for example, you need a linux-headers-* package matching your running kernel version as well as build-essential installed), so be sure to set up the prerequisites first.
+This short howto won't cover the required steps to prepare your system for kernel module compilation (on Ubuntu for example, you need a linux-headers-* package matching your running kernel version as well as build-essential installed), so be sure to set up the prerequisites first. For more information, check the [https://www.linuxtv.org/wiki/index.php/How_to_Obtain,_Build_and_Install_V4L-DVB_Device_Drivers#Additional_Software_Requrirements Additional Software Requirements] paragraph on the media_build wiki.
 
 Let's assume your build dir is located at /usr/src/dvbdev (feel free to use any other directory, of course).
 
