@@ -40,8 +40,14 @@ Finally, install (requires root permissions):
 
  # make install
 
+Before loading the newly compiled modules, be sure to unload everything ddbridge-related (demod/tuner modules etc.) and ddbridge itself using '''rmmod'''. If you get a message like
+
+ rmmod: ERROR: Module ddbridge is in use
+
+then make sure every userspace program like VDR, TVHeadend or any TV/DVB-viewing software like xawtv is stopped.
+
 You should then be able to load the updated Digital Devices driver (and others, of course - root required) using
 
  # modprobe ddbridge
 
-'''lsmod''' and/or '''dmesg''' will tell you what got loaded and if it was successful. Any DVB application (e.g. VDR or TVHeadend) should be able to use your card as DVB source.
+'''lsmod''' and/or '''dmesg''' will tell you what got loaded and if it was successful. If previous modules couldn't be successfully unloaded or dmesg still says you're running any version than 0.9.22, it's probably the best to reboot. With the updated drivers, any DVB application (e.g. VDR or TVHeadend) should be able to use your card as DVB source.
