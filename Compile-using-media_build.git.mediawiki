@@ -51,3 +51,7 @@ You should then be able to load the updated Digital Devices driver (and others, 
  # modprobe ddbridge
 
 '''lsmod''' and/or '''dmesg''' will tell you what got loaded and if it was successful. If previous modules couldn't be successfully unloaded or dmesg still says you're running any version than 0.9.22, it's probably the best to reboot. With the updated drivers, any DVB application (e.g. VDR or TVHeadend) should be able to use your card as DVB source.
+
+==Troubleshooting==
+===Kernel log prints "tda18212: Unknown symbol __devm_regmap_init_i2c (err 0)"===
+This applies if you're trying out the testing-branch and most probably if you're running a self-compiled kernel (e.g. if you're running Gentoo and not using genkernel). The tda18212 tuner module needs CONFIG_REGMAP_I2C to be enabled in your "base" kernel. Problem should be gone after enabling it (CONFIG_REGMAP_I2C=[y|m]).
