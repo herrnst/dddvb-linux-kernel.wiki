@@ -49,3 +49,66 @@ Relevant Kernel log output:
  ddbridge 0000:02:00.0: DVB: registering adapter 3 frontend 0 (STV090x Multistandard)...
 
 ===Digital Devices Cine CT v6===
+
+Card has a STV0367 DVB-C/T demodulator and a TDA18212 tuner installed. Currently, the demodulator is driven by a vendor-provided variant of the stv0367 demodulator driver (namely stv0367dd), which needs to be replaced/removed by utilising the stv0367 driver already present in the mainline Linux kernel sources. Both frontend drivers possibly differ in the way the demod is initialised, and the mainline variant has separated -T and -C code paths, compared to stv0367dd which works as a multistandard frontend providing both -C and -T delivery systems. The TDA18212 demod in it's original form is also driven by a vendor-provided driver (tda18212dd) which in turn could already be replaced by the mainline variant living in tuners/. A patch for the in-tree variant is made which makes the driver code repeat probing the frontend which should help detecting the IC in some constellations (seems to be needed in conjunction with the stv0367 demod especially when cold-initializing). While the code works good so far and doesn't exhibit runtime problems, there are possibly still initialisation issues left which need to be addressed.
+
+The tested card has a DuoFlex C/T/T2 attached (CXD2837 demodulator driven by the cxd2843 module, and the same TDA18212 tuner frontend). The CXD2843 driver code is provided by Digital Devices. Some cleanup patches have been applied already, and the DVB-C2 functionality is disabled for now. Demod and tuner (tda18212dd being replaced by tuners/tda18212) work without issues, and don't seem to suffer from any initialisation problems.
+
+The CineCTv6+DuoFlex runs in parallel to a Mystique CaBiX (KNC1 OEM) which is driven by the budget_av module (saa7146+tda10023), no issues known.
+
+Relevant Kernel modules loaded (autoloaded via ddbridge):
+
+ Module                  Size  Used by
+ cxd2843                20772  2
+ tda10023                5415  1
+ tda18212                2786  4
+ regmap_i2c              2632  1 tda18212
+ stv0367dd              11629  2
+ budget_av              19574  1
+ saa7146_vv             25989  1 budget_av
+ videobuf_dma_sg         7188  1 saa7146_vv
+ videobuf_core          13209  2 videobuf_dma_sg,saa7146_vv
+ v4l2_common             2533  1 saa7146_vv
+ videodev              106602  2 saa7146_vv,v4l2_common
+ ddbridge               41656  4
+ budget_core             6097  1 budget_av
+ ttpci_eeprom            1789  1 budget_core
+ cxd2099                 5029  1 ddbridge
+ saa7146                 9766  3 saa7146_vv,budget_av,budget_core
+ dvb_core               74905  4 cxd2843,ddbridge,budget_av,budget_core
+ media                  15406  2 videodev,dvb_core
+
+Relevant kernel log output:
+
+ Digital Devices PCIE bridge driver 0.9.22, Copyright (C) 2010-15 Digital Devices GmbH
+ DDBridge driver detected: Digital Devices DVBCT V6.1 DVB adapter
+ DDBridge: HW 0001000d REGMAP 00010004
+ DDBridge: using 1 MSI interrupt(s)
+ Port 0: Link 0, Link Port 0 (TAB 1): DUAL DVB-C/T
+ Port 1: Link 0, Link Port 1 (TAB 2): DUAL DVB-C/T/T2
+ Port 2: Link 0, Link Port 2 (TAB 3): NO MODULE
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ saa7146: register extension 'budget_av'
+ saa7146: found saa7146 @ mem f8b6c000 (revision 1, irq 20) (0x1894,0x0028)
+ saa7146 (0): dma buffer size 192512
+ DVB: registering new adapter (KNC1 DVB-C TDA10024)
+ stv0367 found
+ adapter failed MAC signature check
+ encoded MAC from EEPROM was ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff
+ budget_av: KNC1-4: MAC addr = xx:xx:xx:xx:xx:xx
+ tda18212 1-0060: NXP TDA18212HN/M successfully identified
+ ddbridge 0000:03:00.0: DVB: registering adapter 0 frontend 0 (STV0367 DVB-C DVB-T)...
+ stv0367 found
+ budget_av 0000:06:00.0: DVB: registering adapter 4 frontend 0 (Philips TDA10023 DVB-C)...
+ budget_av: ci interface initialised
+ tda18212 1-0063: NXP TDA18212HN/S successfully identified
+ ddbridge 0000:03:00.0: DVB: registering adapter 1 frontend 0 (STV0367 DVB-C DVB-T)...
+ i2c i2c-2: CXD2837 DVB-C DVB-T/T2 found
+ tda18212 2-0060: NXP TDA18212HN/M successfully identified
+ ddbridge 0000:03:00.0: DVB: registering adapter 2 frontend 0 (CXD2837 DVB-C DVB-T/T2)...
+ i2c i2c-2: CXD2837 DVB-C DVB-T/T2 found
+ tda18212 2-0063: NXP TDA18212HN/S successfully identified
+ ddbridge 0000:03:00.0: DVB: registering adapter 3 frontend 0 (CXD2837 DVB-C DVB-T/T2)...
