@@ -1,0 +1,49 @@
+==Tested cards and modules==
+===Digital Devices Cine S2 V6.5===
+
+Reported working. Card has a DuoFlex S2 addon module attached.
+
+Relevant Kernel modules loaded (autoloaded via ddbridge):
+
+ Module                  Size  Used by
+ stv6110x                4757  4
+ lnbp21                  2190  4
+ videobuf2_v4l2         14399  0
+ videobuf2_core         32537  1 videobuf2_v4l2
+ videodev              136106  2 videobuf2_core,videobuf2_v4l2
+ stv090x                45278  4
+ ddbridge               47539  35
+ cxd2099                 5461  1 ddbridge
+ dvb_core               89911  1 ddbridge
+ media                  24556  2 videodev,dvb_core
+ i2c_core               26745  11 cxd2099,ddbridge,stv090x,lnbp21,stv6110x,videodev
+
+Relevant Kernel log output:
+
+ Digital Devices PCIE bridge driver 0.9.22, Copyright (C) 2010-15 Digital Devices GmbH
+ DDBridge driver detected: Digital Devices Cine S2 V6.5 DVB adapter
+ DDBridge: HW 0001000d REGMAP 00010004
+ Port 0: Link 0, Link Port 0 (TAB 1): DUAL DVB-S2
+ Port 1: Link 0, Link Port 1 (TAB 2): NO MODULE
+ Port 2: Link 0, Link Port 2 (TAB 3): NO MODULE
+ Port 3: Link 0, Link Port 3 (TAB 4): DUAL DVB-S2
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ LNBx2x attached on addr=a
+ stv6110x_attach: Attaching STV6110x
+ attach tuner input 0 adr 60
+ ddbridge 0000:02:00.0: DVB: registering adapter 0 frontend 0 (STV090x Multistandard)...
+ LNBx2x attached on addr=8
+ stv6110x_attach: Attaching STV6110x
+ attach tuner input 1 adr 63
+ ddbridge 0000:02:00.0: DVB: registering adapter 1 frontend 0 (STV090x Multistandard)...
+ LNBx2x attached on addr=b
+ stv6110x_attach: Attaching STV6110x
+ attach tuner input 6 adr 60
+ ddbridge 0000:02:00.0: DVB: registering adapter 2 frontend 0 (STV090x Multistandard)...
+ LNBx2x attached on addr=9
+ stv6110x_attach: Attaching STV6110x
+ attach tuner input 7 adr 63
+ ddbridge 0000:02:00.0: DVB: registering adapter 3 frontend 0 (STV090x Multistandard)...
