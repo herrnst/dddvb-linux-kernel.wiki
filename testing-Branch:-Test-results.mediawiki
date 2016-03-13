@@ -49,12 +49,14 @@ Relevant Kernel log output:
  ddbridge 0000:02:00.0: DVB: registering adapter 3 frontend 0 (STV090x Multistandard)...
 
 ===Digital Devices Cine CT v6===
-
+====Cine CT v6+DuoFlex C/T/T2====
 Card has a STV0367 DVB-C/T demodulator and a TDA18212 tuner installed. Currently, the demodulator is driven by a vendor-provided variant of the stv0367 demodulator driver (namely stv0367dd), which needs to be replaced/removed by utilising the stv0367 driver already present in the mainline Linux kernel sources. Both frontend drivers possibly differ in the way the demod is initialised, and the mainline variant has separated -T and -C code paths, compared to stv0367dd which works as a multistandard frontend providing both -C and -T delivery systems. The TDA18212 demod in it's original form is also driven by a vendor-provided driver (tda18212dd) which in turn could already be replaced by the mainline variant living in tuners/. A patch for the in-tree variant is made which makes the driver code repeat probing the frontend which should help detecting the IC in some constellations (seems to be needed in conjunction with the stv0367 demod especially when cold-initializing). While the code works good so far and doesn't exhibit runtime problems, there are possibly still initialisation issues left which need to be addressed.
 
 The tested card has a DuoFlex C/T/T2 attached (CXD2837 demodulator driven by the cxd2843 module, and the same TDA18212 tuner frontend). The CXD2843 driver code is provided by Digital Devices. Some cleanup patches have been applied already, and the DVB-C2 functionality is disabled for now. Demod and tuner (tda18212dd being replaced by tuners/tda18212) work without issues, and don't seem to suffer from any initialisation problems.
 
 The CineCTv6+DuoFlex runs in parallel to a Mystique CaBiX (KNC1 OEM) which is driven by the budget_av module (saa7146+tda10023), no issues known.
+
+So far as no init issues arise during startup, the described scenario runs stable with TVHeadend.
 
 Relevant Kernel modules loaded (autoloaded via ddbridge):
 
@@ -112,3 +114,25 @@ Relevant kernel log output:
  i2c i2c-2: CXD2837 DVB-C DVB-T/T2 found
  tda18212 2-0063: NXP TDA18212HN/S successfully identified
  ddbridge 0000:03:00.0: DVB: registering adapter 3 frontend 0 (CXD2837 DVB-C DVB-T/T2)...
+
+====Cine CT v6 "standalone"====
+
+Received feedback also using a Cine CTv6 but without attached expansions. The same technical notes as above apply (card also has the STV0367 demod plus TDA18212 tuner frontend).
+
+Reporter runs the card with VDR, no feedback on longterm-stability yet.
+
+ Digital Devices PCIE bridge driver 0.9.22, Copyright (C) 2010-15 Digital Devices GmbH
+ DDBridge driver detected: Digital Devices DVBCT V6.1 DVB adapter
+ DDBridge: HW 00010007 REGMAP 00010003
+ DDBridge: using 1 MSI interrupt(s)
+ Port 0: Link 0, Link Port 0 (TAB 1): DUAL DVB-C/T
+ Port 1: Link 0, Link Port 1 (TAB 2): NO MODULE
+ Port 2: Link 0, Link Port 2 (TAB 3): NO MODULE
+ DVB: registering new adapter (DDBridge)
+ DVB: registering new adapter (DDBridge)
+ stv0367 found
+ tda18212 7-0060: NXP TDA18212HN/M successfully identified
+ ddbridge 0000:05:00.0: DVB: registering adapter 0 frontend 0 (STV0367 DVB-C DVB-T)...
+ stv0367 found
+ tda18212 7-0063: NXP TDA18212HN/S successfully identified
+ ddbridge 0000:05:00.0: DVB: registering adapter 1 frontend 0 (STV0367 DVB-C DVB-T)...
