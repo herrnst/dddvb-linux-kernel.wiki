@@ -1,7 +1,7 @@
 ==Tested cards and modules==
 ===Digital Devices Cine S2 V6.5===
 
-Reported working. Card has a DuoFlex S2 addon module attached.
+Reported working. Card has a DuoFlex S2 addon module attached. Both devices (bridge and addon module) have a STV090x demodulator, STV6110x tuner frontend and a LNBP21 LNB IC controller installed.
 
 Relevant Kernel modules loaded (autoloaded via ddbridge):
 
@@ -47,3 +47,5 @@ Relevant Kernel log output:
  stv6110x_attach: Attaching STV6110x
  attach tuner input 7 adr 63
  ddbridge 0000:02:00.0: DVB: registering adapter 3 frontend 0 (STV090x Multistandard)...
+
+===Digital Devices Cine CT v6===
