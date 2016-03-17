@@ -55,3 +55,16 @@ You should then be able to load the updated Digital Devices driver (and others, 
 ==Troubleshooting==
 ===Kernel log prints "tda18212: Unknown symbol __devm_regmap_init_i2c (err 0)"===
 This applies if you're trying out the testing-branch and most probably if you're running a self-compiled kernel (e.g. if you're running Gentoo and not using genkernel). The tda18212 tuner module needs CONFIG_REGMAP_I2C to be enabled in your "base" kernel. Problem should be gone after enabling it (CONFIG_REGMAP_I2C=[y|m]).
+
+Note: Should apply to owners of CineCTv6 (or newer), and DuoFlex C/T[/T2[/C2]] modules only.
+
+===modprobe: ERROR: could not insert 'ddbridge': Invalid argument===
+
+If after <code>modprobe ddbridge</code> you get messages like
+
+ modprobe: ERROR: could not insert 'ddbridge': Invalid argument
+ dvb_core: Unknown symbol media_devnode_remove (err 0)
+ dvb_core: Unknown symbol media_create_intf_link (err 0)
+ dvb_core: disagrees about version of symbol media_device_register_entity
+
+and similar, you compiled and installed the modules with/against kernel headers which don't match your currently running kernel. Make sure your installed kernel headers match your running kernel, and then let media_build compile the modules again.
