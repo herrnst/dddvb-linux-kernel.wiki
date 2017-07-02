@@ -1,3 +1,22 @@
+==Gentoo Linux - Drivers only==
+
+If you're just interested in getting working Digital Devices DVB-hardware support without too much hassles, then just do this:
+
+Add the ddbridge-sources-overlay as new portage repository:
+
+  $ cat /etc/portage/repos.conf/ddbridge-sources-overlay.conf
+  [gentoo-ddbridge-sources-overlay]
+  location = /var/db/repos/gentoo-ddbridge-sources-overlay
+  sync-type = git
+  sync-uri = git://github.com/herrnst/gentoo-ddbridge-sources-overlay.git
+  auto-sync = yes
+
+Then, install ddbridge-sources as you would install any other Linux sources ebuild - all ebuild are keyworded ~x86 and ~amd64, so add proper keywording.
+
+  $ emerge ddbridge-sources
+
+The ddbridge-sources ebuilds are a copy of gentoo-sources, thus contain all and every patches and updates which are also in gentoo-sources, plus the updated ddbridge drivers. Just configure/build/install from /usr/src/ddbridge-sources-* as usual.
+
 ==HOWTO: Compile using media_build.git==
 
 If you like to testrun the integrated ddbridge kernel module code and don't want to do full kernel compiles or just feel uncomfortable fiddling directly with the running kernel image or it's configuration, you can use [https://www.linuxtv.org/wiki/index.php/How_to_Obtain,_Build_and_Install_V4L-DVB_Device_Drivers media_build.git] from the LinuxTV project to build and install the modified ddbridge modules by following the "More manually intensive approach".
@@ -10,51 +29,32 @@ Start by creating the build directory and changing into it:
 
  # mkdir -p /usr/src/dvbdev && cd /usr/src/dvbdev
 
-Next, clone the required GIT repositories (the latter will take some time):
-
- # git clone git://linuxtv.org/media_build.git
- # git clone https://github.com/herrnst/dddvb-linux-kernel.git
-
-CD into the dddvb-linux-kernel dir and checkout one of the mediatree/ branches (whichever you'd like to test with; we'll build with basic functionality here):
-
- # cd dddvb-linux-kernel
- # git checkout mediatree/master-ddbridge
-
-Move to the media_build directory and prepare the linux-media tarball:
-
- # cd ../media_build/linux/
- # make tar DIR=../../dddvb-linux-kernel
-   <long list of files scrolls through>
- # make untar
- # cd ..
-
-Then enable all modules including the staging modules (required for the cxd2099 module):
-
- # make stagingconfig
-
-Build modules:
-
- # make -j9
-
-Finally, install (requires root permissions):
-
+Then just follow these simple steps - clone the required GIT repositories (use the forked media_build since it contains a few little patches related to ddbridge, and a "do everything in one step for me" build script), compile everything and install:
+(as regular user - recommended - or root)
+  # git clone --branch ddb-alt https://github.com/herrnst/media_build.git
+  # git clone --branch mediatree/master-ddbridge https://github.com/herrnst/dddvb-linux-kernel.git
+  # cd media_build
+  # ./build_all.sh ../dddvb-linux-kernel/
+(as root - make sure any DVB application or server like VDR or TVHeadend are stopped)
  # make install
+(highly recommended)
+ # reboot
 
-Before loading the newly compiled modules, be sure to unload everything ddbridge-related (demod/tuner modules etc.) and ddbridge itself using '''rmmod'''. If you get a message like
+If you decide not to reboot, then before loading the newly compiled modules, be sure to unload everything ddbridge-related (demod/tuner modules etc.) and ddbridge itself using '''rmmod'''. If you get a message like
 
  rmmod: ERROR: Module ddbridge is in use
 
-then make sure every userspace program like VDR, TVHeadend or any TV/DVB-viewing software like xawtv is stopped.
+then again make sure every userspace program like VDR, TVHeadend or any TV/DVB-viewing software like xawtv is stopped.
 
 You should then be able to load the updated Digital Devices driver (and others, of course - root required) using
 
  # modprobe ddbridge
 
-'''lsmod''' and/or '''dmesg''' will tell you what got loaded and if it was successful. If previous modules couldn't be successfully unloaded or dmesg still says you're running any version than 0.9.22, it's probably the best to reboot. With the updated drivers, any DVB application (e.g. VDR or TVHeadend) should be able to use your card as DVB source.
+'''lsmod''' and/or '''dmesg''' will tell you what got loaded and if it was successful. If previous modules couldn't be successfully unloaded or dmesg still says you're running any version than 0.9.28+v7a-integrated, it's probably the best to reboot. With the updated drivers, any DVB application (e.g. VDR or TVHeadend) should be able to use your card as DVB source.
 
 ==Troubleshooting==
 ===Kernel log prints "tda18212: Unknown symbol __devm_regmap_init_i2c (err 0)"===
-This applies if you're trying out the testing-branch and most probably if you're running a self-compiled kernel (e.g. if you're running Gentoo and not using genkernel). The tda18212 tuner module needs CONFIG_REGMAP_I2C to be enabled in your "base" kernel. Problem should be gone after enabling it (CONFIG_REGMAP_I2C=[y|m]).
+This applies most probably if you're running a self-compiled kernel (e.g. if you're running Gentoo and not using genkernel). The tda18212 tuner module needs CONFIG_REGMAP_I2C to be enabled in your "base" kernel. Problem should be gone after enabling it (CONFIG_REGMAP_I2C=[y|m]).
 
 Note: Should apply to owners of CineCTv6 (or newer), and DuoFlex C/T[/T2[/C2]] modules only.
 
