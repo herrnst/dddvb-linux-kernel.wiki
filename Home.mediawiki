@@ -1,45 +1,36 @@
 Welcome to the dddvb-linux-kernel wiki!
 
-==Introduction==
+==Current Status==
+===Completed===
+====STV0367-based: CineCTv6 and DuoFlex CTv2 bridges/modules====
 
-===About===
+Full support for Cine CTv6 and DuoFlex C/T V2 (STV0367-based) cards has been merged into the linux-media kernel tree. This was achieved by adding neccessary bits (picked from DD's stv0367dd driver) to the existing stv0367 driver. An additional codepath was added for this, mainly used to handle the multi-frontend scenario which requires switching the demodulator between OFDM and QAM operation. As much as possible of the code already in the driver has been reused for this, but some refactoring (to keep things clean) has been applied. For the TDA18212 tuner on these cards, the existing tda18212 i2c client driver was utilised. See http://www.spinics.net/lists/linux-media/msg113565.html for the mailing list posting (version 3 of the patch series).
 
-===Background===
+Additionally, DVBv5 signal statistics reporting for these cards and addon modules has been merged. The Digital Devices related codepaths provide CNR, UCBlocks and (DVB-C only) Signal Strength statistics. See http://www.spinics.net/lists/linux-media/msg117392.html and http://www.spinics.net/lists/linux-media/msg117516.html for the related mailing list postings (support is merged as a mix of both series, plus two additional patches to comply with standards).
 
-==Integration into mainline - "Done"'s and "TODO"'s==
+Both things will be part of the Linux kernel version 4.13.
 
-===Modules and components not requiring API changes===
+====Sony CXD28xx-based: CineCT2/C2T2 V7 and DuoFlex CT2/C2T2 bridges/modules====
 
-====cxd2843: Sony CXD2837ER/CXD2838ER/CXD2843ER DVB-C/C2/T/T2 and ISDB-T demodulator family frontend module====
+Full support for Cine CT2/C2T2C2T2I V7, DuoFlex CT2/C2T2/C2T2I cards and addon modules, aswell as the full range of MaxA8 CT2/C2T2/C2T2I boards (all Sony CXD2837/43/54 based) has been merged. Done by adding additional functionality to the existing cxd2841er driver, which does the IC programming exactly like DD's cxd2843 driver, while doing some things slightly different (e.g. if a userspace application signals that the demod isn't in use anymore, it'll be shut down fully, instead of being put to sleep, but this does work perfectly fine). Additional functionality for example is the addition of serial TS support, all done using configuration flags so existing consumers of the drivers won't break. Also, some small bugs were fixed in the driver which got triggered by the dual demodulator setup on DD hardware. See http://www.spinics.net/lists/linux-media/msg114234.html for details.
 
-====stv0367dd: ST STV0367 DVB-C/T demodulator frontend module====
+This will be part of the Linux kernel version 4.13.
 
-====tda18212dd: NXP TDA18212 silicon tuner frontend module====
+===Proposed===
+====STV0910/STV6111/LNBH25-based: CineS2 V7 and DuoFlex S2 V4 support====
+Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has been proposed on the linux-media mailing list and awaits review/testing and eventually merging into the linux-media kernel tree. For this, cleaned up versions of DD's stv0910 and stv6111 drivers will be added, with some fixes and improvements compared to the upstream drivers. See http://www.spinics.net/lists/linux-media/msg117862.html for details.
 
-====stv0910: ST STV0910 DVB-S/S2 demodulator frontend module====
+This work is proposed to be part of the Linux kernel version 4.14.
 
-====stv6111: ST STV6111 DVB-S/S2 tuner frontend module====
+===In Progress===
+====ddbridge: Code bump====
+Currently there's work going on to fully clean up the ddbridge driver which acts as the "motor" for all PCIe bridge cards. When proposed on linux-media, this will be either version 0.9.28 (already done) or version 0.9.29 (around two patches are only required to achieve this version). In addition to all existing hardware support, this will enable all CI (single or duo) PCIe bridges.
 
-====ddbridge: Digital Devices PCIe Bridge - update to version 0.9.22====
+Currently planned to be proposed for either Linux kernel version 4.14 or 4.15.
 
-===Modules and components requiring API additions===
+====mxl5xx-based: MaxS4/8 support====
+This will add support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver needs to be added to the kernel, aswell as some glue code inside ddbridge. Cleanup of this driver has been started but isn't yet finished, but it works without the need of the DTV_INPUT DVB-Core API changes already.
 
-====SYS_DVBC2: DVB-C2 delivery system (parameters and API)====
+This will conclude the integration of all relevant dddvb code into Linux mainline.
 
-====DVB_DEVICE_CI: Dedicated CI device dname====
-
-====DTV_INPUT: DTV_INPUT dtv command and set_input() method====
-
-====mxl5xx: MaxLinear MX58x family of DVB-S/S2 demodulator and tuners module====
-
-====DVB-C modulator device support====
-
-====DVB netstream device and OctoNet support====
-
-====dvb-ca-en50221: read_data/write_data methods, cxd2099 updates====
-
-===Possible replacements===
-
-====stv0367====
-
-====tda18212====
+No planned timeline for this yet, but Linux kernel version 4.15 currently seems realistic.
