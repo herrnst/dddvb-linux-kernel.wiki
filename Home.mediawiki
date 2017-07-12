@@ -18,7 +18,7 @@ This will be part of the Linux kernel version 4.13.
 
 ===Proposed===
 ====STV0910/STV6111/LNBH25-based: CineS2 V7 and DuoFlex S2 V4 support====
-Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has been proposed on the linux-media mailing list and awaits review/testing and eventually merging into the linux-media kernel tree. For this, cleaned up versions of DD's stv0910 and stv6111 drivers will be added, with some fixes and improvements compared to the upstream drivers. See http://www.spinics.net/lists/linux-media/msg117862.html for details.
+Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has been proposed on the linux-media mailing list and awaits review/testing and eventually merging into the linux-media kernel tree. For this, cleaned up versions of DD's stv0910 and stv6111 drivers will be added, with some fixes and improvements compared to the upstream drivers. See http://www.spinics.net/lists/linux-media/msg117946.html for details.
 
 This work is proposed to be part of the Linux kernel version 4.14.
 
