@@ -31,7 +31,7 @@ Start by creating the build directory and changing into it:
 
 Then just follow these simple steps - clone the required GIT repositories (use the forked media_build since it contains a few little patches related to ddbridge, and a "do everything in one step for me" build script), compile everything and install:
 (as regular user - recommended - or root)
-  # git clone --branch ddb-alt https://github.com/herrnst/media_build.git
+  # git clone --branch ddbridge https://github.com/herrnst/media_build.git
   # git clone --branch mediatree/master-ddbridge https://github.com/herrnst/dddvb-linux-kernel.git
   # cd media_build
   # ./build_all.sh ../dddvb-linux-kernel/
