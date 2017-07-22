@@ -8,7 +8,7 @@ Full support for Cine CTv6 and DuoFlex C/T V2 (STV0367-based) cards has been mer
 
 Additionally, DVBv5 signal statistics reporting for these cards and addon modules has been merged. The Digital Devices related codepaths provide CNR, UCBlocks and (DVB-C only) Signal Strength statistics. See http://www.spinics.net/lists/linux-media/msg117392.html and http://www.spinics.net/lists/linux-media/msg117516.html for the related mailing list postings (support is merged as a mix of both series, plus two additional patches to comply with standards).
 
-Both things will be part of the Linux kernel version 4.13.
+The card support itself will be part of the Linux kernel version 4.13, while (for reasons not clear) signal statistics will land in 4.14 (unless they get shoved in to 4.13 as fix).
 
 ====Sony CXD28xx-based: CineCT2/C2T2 V7 and DuoFlex CT2/C2T2 bridges/modules====
 
