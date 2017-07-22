@@ -1,7 +1,7 @@
 Welcome to the dddvb-linux-kernel wiki!
 
 ==Current Status==
-===Completed===
+===Completed / Merged===
 ====STV0367-based: CineCTv6 and DuoFlex CTv2 bridges/modules====
 
 Full support for Cine CTv6 and DuoFlex C/T V2 (STV0367-based) cards has been merged into the linux-media kernel tree. This was achieved by adding neccessary bits (picked from DD's stv0367dd driver) to the existing stv0367 driver. An additional codepath was added for this, mainly used to handle the multi-frontend scenario which requires switching the demodulator between OFDM and QAM operation. As much as possible of the code already in the driver has been reused for this, but some refactoring (to keep things clean) has been applied. For the TDA18212 tuner on these cards, the existing tda18212 i2c client driver was utilised. See http://www.spinics.net/lists/linux-media/msg113565.html for the mailing list posting (version 3 of the patch series).
