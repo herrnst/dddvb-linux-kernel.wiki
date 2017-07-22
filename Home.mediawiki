@@ -28,7 +28,7 @@ The ddbridge code bump to version 0.9.29 has been proposed to linux-media. Besid
 As there's currently some blocking wrt merging this, it's not sure which kernel version will receive this code, if any at all. Planned and targeted currently is 4.14, though.
 
 ====mxl5xx-based: MaxS4/8 support====
-This adds support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver is added to the kernel, aswell as some glue code inside ddbridge. Large cleanup work has taken place on this one, resulting nearly in a "-all+all" patch. Works without the need of the DTV_INPUT DVB-Core API changes.
+This adds support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver is added to the kernel, aswell as some glue code inside ddbridge. Large cleanup work has taken place on this one, resulting nearly in a "-all+all" patch. Works without the need of the DTV_INPUT DVB-Core API changes. http://www.spinics.net/lists/linux-media/msg118206.html for details.
 
 If merged, this concludes the integration of all relevant dddvb code into Linux mainline. Depends heavily on the ddbridge code bump though.
 
