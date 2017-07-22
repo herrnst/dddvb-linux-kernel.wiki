@@ -16,21 +16,20 @@ Full support for Cine CT2/C2T2C2T2I V7, DuoFlex CT2/C2T2/C2T2I cards and addon m
 
 This will be part of the Linux kernel version 4.13.
 
-===Proposed===
 ====STV0910/STV6111/LNBH25-based: CineS2 V7 and DuoFlex S2 V4 support====
-Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has been proposed on the linux-media mailing list and awaits review/testing and eventually merging into the linux-media kernel tree. For this, cleaned up versions of DD's stv0910 and stv6111 drivers will be added, with some fixes and improvements compared to the upstream drivers. See http://www.spinics.net/lists/linux-media/msg117946.html for details.
+Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has been merged into the linux-media kernel tree. For this, cleaned up versions of DD's stv0910 and stv6111 drivers were added, with some fixes and improvements compared to the upstream drivers. See http://www.spinics.net/lists/linux-media/msg117946.html for details. Also, both drivers already start to receive fixes from other developers.
 
-This work is proposed to be part of the Linux kernel version 4.14.
+This will be part of the Linux kernel version 4.14.
 
-===In Progress===
+===Proposed===
 ====ddbridge: Code bump====
-Currently there's work going on to fully clean up the ddbridge driver which acts as the "motor" for all PCIe bridge cards. When proposed on linux-media, this will be either version 0.9.28 (already done) or version 0.9.29 (around two patches are only required to achieve this version). In addition to all existing hardware support, this will enable all CI (single or duo) PCIe bridges.
+The ddbridge code bump to version 0.9.29 has been proposed to linux-media. Besides refactoring and code updates, this (besides all other previously existing card/flexmodule support) brings full CI PCIe Bridge support into mainline. See http://www.spinics.net/lists/linux-media/msg118187.html for details.
 
-Currently planned to be proposed for either Linux kernel version 4.14 or 4.15.
+As there's currently some blocking wrt merging this, it's not sure which kernel version will receive this code, if any at all. Planned and targeted currently is 4.14, though.
 
 ====mxl5xx-based: MaxS4/8 support====
-This will add support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver needs to be added to the kernel, aswell as some glue code inside ddbridge. Cleanup of this driver has been started but isn't yet finished, but it works without the need of the DTV_INPUT DVB-Core API changes already.
+This adds support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver is added to the kernel, aswell as some glue code inside ddbridge. Large cleanup work has taken place on this one, resulting nearly in a "-all+all" patch. Works without the need of the DTV_INPUT DVB-Core API changes.
 
-This will conclude the integration of all relevant dddvb code into Linux mainline.
+If merged, this concludes the integration of all relevant dddvb code into Linux mainline. Depends heavily on the ddbridge code bump though.
 
-No planned timeline for this yet, but Linux kernel version 4.15 currently seems realistic.
+Kernel 4.14 would come as a huge surprise but seems possible. More realistic is 4.15. Actually depends on the ddbridge code bump.
