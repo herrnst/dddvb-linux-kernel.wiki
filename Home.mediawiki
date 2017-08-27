@@ -21,15 +21,16 @@ Full support for all CineS2 V7(A) and DuoFlex S2 V4 bridges/addon modules has be
 
 This will be part of the Linux kernel version 4.14.
 
-===Proposed===
 ====ddbridge: Code bump====
-The ddbridge code bump to version 0.9.29 has been proposed to linux-media. Besides refactoring and code updates, this (besides all other previously existing card/flexmodule support) brings full CI PCIe Bridge support into mainline. See http://www.spinics.net/lists/linux-media/msg118187.html for details.
+The ddbridge code bump to version 0.9.31 has been merged into linux-media. Besides refactoring and code updates, this (besides all other previously existing card/flexmodule support) brings full CI PCIe Bridge support into mainline. Compared to the upstream driver, this won't support the Digital Devices DVB-C modulator line of cards aswell as the OctoNET SAT>IP boxes, both because of required DVB core API additions which need to be properly aligned and documented, which I personally lack technical knowledge and manpower for. In addition, the IOCTL handling had to be stripped "last minute", however, this currently is used only to update card FPGAs (in practise no one probably will ever need to do this) so this won't break actual DVB tuner functionality. Getting that functionality back in is currently being worked on.
 
-As there's currently some blocking wrt merging this, it's not sure which kernel version will receive this code, if any at all. Planned and targeted currently is 4.14, though.
+For the ddbridge patches, mainly see http://www.spinics.net/lists/linux-media/msg119911.html and http://www.spinics.net/lists/linux-media/msg120257.html (there are more patches which fix and improve some things).
+
+The IOCTL proposal can be found at http://www.spinics.net/lists/linux-media/msg120265.html which currently is being discussed.
+
+This will be part of the Linux kernel version 4.14.
 
 ====mxl5xx-based: MaxS4/8 support====
-This adds support for the Digital Devices Max S4/8 cards. For this, the mxl5xx demod/tuner driver is added to the kernel, aswell as some glue code inside ddbridge. Large cleanup work has taken place on this one, resulting nearly in a "-all+all" patch. Works without the need of the DTV_INPUT DVB-Core API changes. http://www.spinics.net/lists/linux-media/msg118206.html for details.
+The support for the Digital Devices Max S4/8 cards in form of the mxl5xx demod tuner driver and some glue code for ddbridge has been merged into linux-media. Large cleanup work has taken place on this one, resulting nearly in a "-all+all" patch. Works without the need of the DTV_INPUT DVB-Core API changes. http://www.spinics.net/lists/linux-media/msg118206.html is the series that was merged.
 
-If merged, this concludes the integration of all relevant dddvb code into Linux mainline. Depends heavily on the ddbridge code bump though.
-
-Kernel 4.14 would come as a huge surprise but seems possible. More realistic is 4.15. Actually depends on the ddbridge code bump.
+This will be part of the Linux kernel version 4.14, which really comes as a huge surprise!
