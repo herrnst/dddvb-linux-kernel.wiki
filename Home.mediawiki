@@ -19,3 +19,19 @@ Welcome to the dddvb-linux-kernel wiki!
 ===Linux 4.14===
 
 * ddbridge version 0.9.31intermediate
+* Frontend drivers for the STV0910 DVB-S/S2 demodulator, STV6111 satellite tuner and the MxL5xx tuner-demodulator
+* Support all CineS2 V7(a) PCIe bridges and all DuoFlex S2 V4 modules
+* Support for the MaxS4/8 DVB-S/S2 cards
+* Support for the Octopus CI Duo PCIe bridges, current DuoFlex CI (single/dual) modules, and working support for the FlexCI (Sony CXD2099AR based) module
+* Contains several fixes and improvements to the existing hardware support (ie. proper status inquiry, fixed up signal statistics etc.)
+
+===Linux 4.15===
+
+* Various improvements, cleanups and fixes in all DD related drivers
+
+===Linux 4.16 (queued/WIP)===
+
+* ddbridge version 0.9.32
+* Much improved failure handling in ddbridge (ie. a failing DVB frontend attach is now cleaned up as good as it can get without larger refactoring)
+* Improved failure handling in the STV0910 and STV6111 frontend drivers
+* Cosmetics in the CXD2099 driver
