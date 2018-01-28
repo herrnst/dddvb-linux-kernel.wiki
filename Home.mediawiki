@@ -37,7 +37,7 @@ Welcome to the dddvb-linux-kernel wiki!
 * Cosmetics in the CXD2099 driver
 * Physical Layer Scrambling support in the STV0910 frontend driver (through the new scrambling_sequence_index property)
 
-===Linux-next (queued)===
+===Linux-next (patches proposed)===
 
 * DVB-S2X constants and support for them in the STV0910 frontend driver
 * Physical Layer Scrambling support in the MXL5XX frontend driver
