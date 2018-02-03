@@ -1,4 +1,6 @@
-==Gentoo Linux - Drivers only==
+==Gentoo Linux - Drivers only for Kernel versions <4.14==
+
+ATTENTION! Since everything is merged into mainline, there's no ddbridge-sources ebuild for Kernel Version >= 4.14 anymore! You're strongly adviced to use >=gentoo-sources-4.14.0 instead!
 
 If you're just interested in getting working Digital Devices DVB-hardware support without too much hassles, then just do this:
 
